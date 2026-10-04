@@ -1,0 +1,18 @@
+# Pins the tool versions this repository is tested with, so `mise install`
+# (recommended - see REQUIREMENTS.md section 3.3) installs the same
+# versions on every machine.
+#
+# - go: the Go toolchain. "1.27" means "the latest 1.27.x release"
+#   (tested with 1.27.1). Keep it in sync with the `go` line of
+#   lessons/go.mod and tools/go.mod.
+# - golangci-lint: the linter aggregator used by `make lint`, v2 config
+#   format (lessons/.golangci.yml, tools/.golangci.yml).
+# - node: Node.js 26, only to render the Mermaid diagrams with
+#   `make diagrams` (npx @mermaid-js/mermaid-cli). Optional.
+#
+# Pin a full version (e.g. "1.27.1") for a fully reproducible install.
+# Re-check the current releases with `mise ls-remote <tool>` before pinning.
+[tools]
+go = "1.27"
+golangci-lint = "2.14"
+node = "26"

@@ -1,40 +1,35 @@
-#!/bin/bash
+#!/usr/bin/env bash
 #------------------------
 #
-# Objective: Execute steps before commit
+# Objective: run quick checks before a commit or push - see CONTRIBUTING.md.
 #
-# Requisites: 
-# 1- 
+# Install it once per clone (from the repository root):
+#   ln -sf "$(pwd)/scripts/pre-commit.sh" .git/hooks/pre-commit
+#   ln -sf "$(pwd)/scripts/pre-commit.sh" .git/hooks/pre-push
+#
+# What it does:
+#   1. gofmt -w on lessons/ and tools/ (the legacy src/ is left as is);
+#   2. go vet and the short test suite of lessons/ and tools/;
+#   3. the Markdown checks (make docs-check).
 #
 # References:
+# https://git-scm.com/book/en/v2/Customizing-Git-Git-Hooks
 # https://hackernoon.com/automate-your-workflow-with-git-hooks-fef5d9b2a58c
-# https://sigmoidal.io/automatic-code-quality-checks-with-git-hooks/
 # https://stackoverflow.com/questions/4774054/reliable-way-for-a-bash-script-to-get-the-full-path-to-itself
 #------------------------
 
-
-
-#------------------------
-# Variables
-
-DEBUG=false
-SCRIPTPATH="$( cd "$(dirname "$0")" >/dev/null 2>&1 ; pwd -P )"
-
-#------------------------
-
-# If any command inside script returns error, exit and return that error 
+# If any command inside the script returns an error, exit with that error
 set -e
 
-# Access path of script
-cd $SCRIPTPATH
+DEBUG=false
 
-# Access path dir parent (consider DIR_PARENT./git/hook)
-cd ../../ > /dev/null 2>&1
+# The hook runs from .git/hooks/ (through the symbolic link) or from
+# scripts/; either way, the repository root is what git reports.
+cd "$(git rev-parse --show-toplevel)"
 
-# Show dir current
-if $DEBUG ; then
-    echo "[DEBUG] Dir before of script."
-    pwd
+if $DEBUG; then
+  echo "[DEBUG] Running from $(pwd)"
 fi
 
-gofmt -w src/
+gofmt -w lessons/ tools/
+make --no-print-directory vet test-short docs-check

@@ -1,0 +1,10 @@
+# Example configuration read by 15_files_config.
+name: billing-api
+environment: dev
+replicas: 2
+ports:
+  - 8080
+  - 9090
+tags:
+  Team: platform
+  CostCenter: "1234"

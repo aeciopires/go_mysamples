@@ -1,0 +1,4 @@
+# One URL per line. Blank lines and lines starting with # are ignored.
+https://go.dev
+https://pkg.go.dev
+https://proxy.golang.org

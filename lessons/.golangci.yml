@@ -1,0 +1,31 @@
+# golangci-lint v2 configuration for the lessons module.
+# Reference: https://golangci-lint.run/docs/configuration/file/
+version: "2"
+
+linters:
+  # "standard" = errcheck, govet, ineffassign, staticcheck, unused.
+  default: standard
+  enable:
+    - bodyclose     # HTTP response bodies are closed
+    - errorlint     # errors compared with errors.Is/As, wrapped with %w
+    - gosec         # common security problems
+    - misspell      # spelling mistakes in comments and strings
+    - noctx         # HTTP requests carry a context
+    - revive        # style, the successor of golint
+    - unconvert     # unnecessary type conversions
+  settings:
+    gosec:
+      excludes:
+        - G304 # CLI tools read files whose path the user chose on purpose
+  exclusions:
+    presets:
+      - std-error-handling # e.g. unchecked errors of fmt.Fprint* and Close
+    rules:
+      # Tests may ignore errors and use weak file permissions freely.
+      - path: _test\.go
+        linters: [errcheck, gosec]
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
