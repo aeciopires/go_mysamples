@@ -170,3 +170,5 @@ Não há pipeline de CI configurado; `make ci` é o que um pipeline deve
 rodar. As lições 21 e 22 precisam de Docker para **executar** (não para
 testar). A primeira execução de `go test` baixa as dependências de
 `proxy.golang.org`.
+
+**Help do Makefile:** o `make help` (alvo padrão) do Makefile é autodocumentado: lista os alvos por seção e as variáveis que podem ser sobrescritas, lidos dos comentários `## Descrição`. Coloque `## Descrição` na linha de um alvo novo (`##@ Nome` inicia uma seção) e na linha acima de uma nova variável `VAR ?= valor` (na mesma linha o comentário adiciona espaços ao valor); explicações comuns usam um único `#`.
